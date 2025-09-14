@@ -37,4 +37,19 @@ export const validationSchema = Joi.object({
   // Rate limiting
   RATE_LIMIT_TTL: Joi.number().default(60), // 1 minute
   RATE_LIMIT_LIMIT: Joi.number().default(100), // 100 requests per minute
+
+  // Benchmark configuration
+  BENCHMARK_ENABLED: Joi.boolean().default(true),
+  BENCHMARK_SNAPSHOT_INTERVAL: Joi.number().default(60000), // 1 minute
+  BENCHMARK_METRICS_RETENTION_DAYS: Joi.number().default(30),
+  BENCHMARK_PROMETHEUS_ENABLED: Joi.boolean().default(true),
+  BENCHMARK_PROMETHEUS_PORT: Joi.number().default(9090),
+
+  // Translation configuration
+  TRANSLATION_ENABLED: Joi.boolean().default(true),
+  TRANSLATION_DEFAULT_LANGUAGE: Joi.string().default('en'),
+  TRANSLATION_FALLBACK_LANGUAGE: Joi.string().default('en'),
+  TRANSLATION_AUTO_DETECT: Joi.boolean().default(true),
+  TRANSLATION_CACHE_ENABLED: Joi.boolean().default(true),
+  TRANSLATION_CACHE_TTL: Joi.number().default(3600), // 1 hour
 });
